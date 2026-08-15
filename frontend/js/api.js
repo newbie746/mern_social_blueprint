@@ -1,9 +1,9 @@
-// api.js - Centralized API calls to the backend
+﻿// api.js - Centralized API calls to the backend
 
 // Use the same hostname as the page.  `127.0.0.1` and `localhost` are
 // different hosts to the browser, so mixing them can prevent an auth cookie
 // set during login from being sent back on the feed page.
-const API_BASE_URL = 'http://127.0.0.1:5000/api';
+const API_BASE_URL = window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost' ? 'http://127.0.0.1:5000/api' : '/api';
 
 // Helper to make fetch requests with standard options
 async function fetchApi(endpoint, options = {}) {
@@ -86,3 +86,5 @@ export const apiUsers = {
     follow: (id) => fetchApi(`/users/follow/${id}`, { method: 'PUT' }),
     unfollow: (id) => fetchApi(`/users/unfollow/${id}`, { method: 'PUT' })
 };
+
+
