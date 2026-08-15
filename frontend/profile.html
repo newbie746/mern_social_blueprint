@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blueprint Social - Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar glass-panel" style="border-radius: 0; border-top: none; border-left: none; border-right: none;">
+        <div class="container">
+            <a href="feed.html" class="navbar-brand">Blueprint</a>
+            <div class="navbar-nav">
+                <a href="feed.html">Feed</a>
+                <a href="profile.html">Profile</a>
+                <button id="logout-btn" class="btn btn-secondary" style="padding: 0.5rem 1rem;">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 800px; margin-top: 2rem;">
+        <div class="glass-panel profile-header">
+            <div class="profile-avatar" id="profile-avatar">U</div>
+            <h2 id="profile-username">Username</h2>
+            <p id="profile-email">user@example.com</p>
+            <p id="profile-bio" style="margin-top: 1rem;"></p>
+            
+            <div class="profile-stats">
+                <div class="stat-item">
+                    <div class="stat-value" id="followers-count">0</div>
+                    <div class="stat-label">Followers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="following-count">0</div>
+                    <div class="stat-label">Following</div>
+                </div>
+            </div>
+
+            <div id="profile-actions" style="margin-top: 1.5rem;">
+                <!-- Buttons injected via JS (Edit Profile or Follow/Unfollow) -->
+            </div>
+        </div>
+
+        <h3 style="margin-bottom: 1.5rem;">Posts</h3>
+        <div id="user-posts-container">
+            <p style="text-align: center; color: var(--text-secondary);">Loading posts...</p>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal (hidden by default) -->
+    <div id="edit-profile-modal" class="hidden" style="position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 1000; display: flex; align-items: center; justify-content: center;">
+        <div class="glass-panel" style="width: 100%; max-width: 400px; padding: 2rem;">
+            <h3>Edit Profile</h3>
+            <form id="edit-profile-form">
+                <div class="form-group">
+                    <label>Bio</label>
+                    <textarea id="edit-bio" rows="3" placeholder="Tell us about yourself"></textarea>
+                </div>
+                <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                    <button type="button" class="btn btn-secondary" id="cancel-edit-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Reusing templates from feed -->
+    <template id="post-template">
+        <div class="glass-panel post-card" style="padding: 1.5rem; margin-bottom: 1.5rem;" data-id="">
+            <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                <div class="post-avatar" style="width: 40px; height: 40px; border-radius: 50%; background: var(--primary-color); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 1rem;">U</div>
+                <div>
+                    <a href="#" class="post-author" style="font-weight: 600; color: white; text-decoration: none;">Username</a>
+                    <div class="post-date" style="font-size: 0.8rem; color: var(--text-secondary);">Date</div>
+                </div>
+            </div>
+            
+            <p class="post-content" style="margin-bottom: 1.5rem; line-height: 1.5;">Post content goes here...</p>
+            
+            <div style="display: flex; gap: 1rem; color: var(--text-secondary); font-size: 0.9rem;">
+                <span class="like-btn" style="cursor: pointer; user-select: none;"><span class="like-icon">♡</span> <span class="like-count">0</span> Likes</span>
+                <span class="comment-toggle-btn" style="cursor: pointer; user-select: none;">💬 <span class="comment-count">0</span> Comments</span>
+                <span class="delete-btn hidden" style="cursor: pointer; color: #f43f5e; margin-left: auto;">Delete</span>
+            </div>
+
+            <!-- Comments Section -->
+            <div class="comments-section hidden" style="margin-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1rem;">
+                <div class="comments-list" style="margin-bottom: 1rem; max-height: 200px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.75rem;">
+                </div>
+                <form class="comment-form" style="display: flex; gap: 0.5rem;">
+                    <input type="text" class="comment-input" placeholder="Add a comment..." maxlength="300" style="flex: 1; padding: 0.5rem 1rem; border-radius: 20px; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); color: white;" required>
+                    <button type="submit" class="btn btn-primary" style="padding: 0.5rem 1rem; border-radius: 20px;">Post</button>
+                </form>
+            </div>
+        </div>
+    </template>
+
+    <template id="comment-template">
+        <div class="comment">
+            <div class="avatar" style="margin-right: 0.5rem;">C</div>
+            <div class="comment-content">
+                <strong>Username</strong> <span class="comment-text">text</span>
+            </div>
+        </div>
+    </template>
+
+    <script type="module" src="js/profile.js"></script>
+</body>
+</html>

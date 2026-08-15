@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blueprint Social - Find Users</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .users-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .user-card {
+            padding: 1.5rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar glass-panel" style="border-radius: 0; border-top: none; border-left: none; border-right: none;">
+        <div class="container">
+            <a href="feed.html" class="navbar-brand">Blueprint</a>
+            <div class="navbar-nav">
+                <a href="feed.html">Feed</a>
+                <a href="users.html">Users</a>
+                <a href="profile.html">Profile</a>
+                <button id="logout-btn" class="btn btn-secondary" style="padding: 0.5rem 1rem;">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="padding-top: 2rem;">
+        <h2>Find Users to Follow</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Discover other people on Blueprint.</p>
+        
+        <div style="display: flex; gap: 1rem; margin-bottom: 2rem; max-width: 500px;">
+            <input type="text" id="search-input" placeholder="Search by username..." style="flex: 1;">
+            <button id="search-btn" class="btn btn-primary">Search</button>
+        </div>
+        
+        <div id="users-container" class="users-grid">
+            <p style="text-align: center; color: var(--text-secondary); grid-column: 1 / -1;">Loading users...</p>
+        </div>
+    </div>
+
+    <template id="user-template">
+        <div class="glass-panel user-card">
+            <div class="avatar" style="width: 64px; height: 64px; font-size: 1.5rem; margin-bottom: 1rem; margin-right: 0;">U</div>
+            <h3 class="user-name" style="margin-bottom: 0.5rem;">Username</h3>
+            <p class="user-email" style="font-size: 0.85rem; margin-bottom: 1.5rem; word-break: break-all;">email@example.com</p>
+            <a href="#" class="btn btn-primary view-profile-btn" style="width: 100%;">View Profile</a>
+        </div>
+    </template>
+
+    <script type="module" src="js/users.js"></script>
+</body>
+</html>
